@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ТРВП-006 — Рейсы и грузы</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-row">
+        <div>
+          <h1>ЛК администратора: распределение грузов по рейсам</h1>
+          <p class="sub">
+            Рабочий сценарий: <b>создай рейс</b> → <b>кликни по рейсу</b> → <b>добавь грузы</b> → при необходимости <b>перенеси</b>.
+          </p>
+        </div>
+        <div class="badge">Вместимость: фургон=10 · грузовик=20 · фура=30 (ячейки)</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Trips -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Рейсы</h2>
+          <button id="btnReloadTrips" class="btn btn-ghost" type="button">Обновить</button>
+        </div>
+
+        <div class="card-body">
+          <form id="tripForm" class="form">
+            <input type="hidden" id="tripId"/>
+
+            <label>
+              Пункт назначения
+              <select id="tripDestination"></select>
+            </label>
+
+            <label>
+              Автомобиль
+              <select id="tripVehicle"></select>
+            </label>
+
+            <div class="row">
+              <button type="submit" id="tripSaveBtn" class="btn btn-primary">Сохранить рейс</button>
+              <button type="button" id="tripCancelBtn" class="btn btn-ghost">Сброс</button>
+            </div>
+
+            <div id="tripFormMsg" class="msg"></div>
+          </form>
+
+          <div class="hint">
+            Подсказка: <b>клик по строке рейса</b> открывает грузы этого рейса. Кнопки “Ред.” и “Удал.” справа.
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" id="tripsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Назначение</th>
+                  <th>Авто</th>
+                  <th>Вмест.</th>
+                  <th>Занято</th>
+                  <th>Свободно</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cargos -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Грузы рейса</h2>
+          <div class="pill" id="selectedTripPill">Рейс не выбран</div>
+        </div>
+
+        <div class="card-body">
+          <form id="cargoForm" class="form">
+            <input type="hidden" id="cargoId"/>
+
+            <label>
+              Наименование груза
+              <input id="cargoName" placeholder="Напр., Паллеты"/>
+            </label>
+
+            <label>
+              Размер (ячейки)
+              <input id="cargoSize" type="number" min="1" step="1" placeholder="Напр., 3"/>
+            </label>
+
+            <div class="row">
+              <button type="submit" id="cargoSaveBtn" class="btn btn-primary">Сохранить груз</button>
+              <button type="button" id="cargoCancelBtn" class="btn btn-ghost">Сброс</button>
+            </div>
+
+            <div id="cargoFormMsg" class="msg"></div>
+          </form>
+
+          <div class="section">
+            <h3>Перенос груза между рейсами</h3>
+            <div class="transfer-row">
+              <select id="transferCargoSelect"></select>
+              <span class="arrow">→</span>
+              <select id="transferTargetTripSelect"></select>
+              <button id="transferBtn" class="btn btn-primary" type="button">Перенести</button>
+            </div>
+            <div class="hint">
+              Перенос возможен только если <b>пункт назначения совпадает</b> и на целевом рейсе есть <b>свободные ячейки</b>.
+            </div>
+            <div id="transferMsg" class="msg"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table" id="cargosTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Наименование</th>
+                  <th>Ячейки</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="hint">
+            Если видишь “Превышена грузоподъёмность” — уменьши размер груза или выбери рейс с более вместительным авто.
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
